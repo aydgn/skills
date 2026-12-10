@@ -13,4 +13,4 @@ Use **live official Markdown**, not bundled snapshots or recalled API details.
 
 ## Entry points
 
-[Runtime](https://bun.sh/docs) · [Package Manager](https://bun.sh/docs/pm/cli/install) · [Bundler](https://bun.sh/docs/bundler) · [Compiler](https://bun.sh/docs/compiler) · [Test Runner](https://bun.sh/docs/test) · [Linter](https://bun.sh/docs/lint) · [Formatter](https://bun.sh/docs/format) · [Guides](https://bun.sh/guides)
+[Runtime](https://bun.sh/docs.md) · [Package Manager](https://bun.sh/docs/pm/cli/install.md) · [Bundler](https://bun.sh/docs/bundler.md) · [Compiler](https://bun.sh/docs/compiler.md) · [Test Runner](https://bun.sh/docs/test.md) · [Linter](https://bun.sh/docs/lint.md) · [Formatter](https://bun.sh/docs/format.md) · [Guides](https://defuddle.md/bun.sh/guides) · [Reference](https://defuddle.md/bun.sh/reference)
