@@ -43,10 +43,13 @@ acli jira workitem comment update --key GM-12345 --id 10001 --body-adf comment.a
 ## Read back and recover
 
 ```sh
-acli jira workitem comment list --key GM-12345 --paginate --order=-created --json 2>/dev/null | jq -cs '[.[].comments[]] | first'
+# Known ID (from create output or the edit target):
+acli jira workitem comment list --key GM-12345 --paginate --json 2>/dev/null | jq -cs --arg id 10001 '[.[].comments[] | select(.id == $id)]'
+# ID unknown: every comment by the posting account, then match the intended content:
+acli jira workitem comment list --key GM-12345 --paginate --order=-created --json 2>/dev/null | jq -cs --arg a "Author Name" '[.[].comments[] | select(.author == $a) | {id, body: .body[:200]}]'
 ```
 
-Use `comment list` only to verify a post. Its JSON returns `author` and `body` as plain strings, without links or timestamps, so `.author.displayName` fails there. Capture the returned comment ID when available. Match the stored comment by ID or by author and intended content. Inspect its displayed formatting when the user needs render verification and the Jira UI is accessible. Report the issue key and ID or link once verified.
+Use `comment list` only to verify a post. Its JSON returns `author` and `body` as plain strings, without links or timestamps, so `.author.displayName` fails there. Select the comment by ID; the newest comment can be someone else's, or not the one you edited. Without an ID, match by author and intended content. Inspect its displayed formatting when the user needs render verification and the Jira UI is accessible. Report the issue key and ID or link once verified.
 
 - For recurring posts, serialize writes to the same issue when the runner supports it. If it tracks runs, store the confirmed comment ID with the Jira site, issue, and run or event ID. Posting a new daily update and retrying the same update are separate operations.
 - After a timeout or other uncertain result, read recent comments first. Use `--paginate` if the relevant result may be beyond the first page. If you find the comment, return its ID. If the available evidence leaves the first write uncertain, report the outcome as unconfirmed.
