@@ -22,7 +22,7 @@ Use JQL or `--filter` with a verified filter ID. Choose `--limit` for bounded re
 ## Transition
 
 ```sh
-acli jira workitem transition --key GM-12345 --status "In Progress" --json 2>/dev/null | jq -c
+acli jira workitem transition --key GM-12345 --status "In Progress" --json
 ```
 
 Read the current status first. `No allowed transitions found for given status` means the workflow has no direct path from that status to the target; pick an allowed intermediate status with the user's approval or report the limitation. Read the issue afterward to confirm the new status. The documented command also supports JQL and filter targeting, `--yes` and `--ignore-errors`; avoid bulk targeting or bypassing confirmation unless specifically authorized.

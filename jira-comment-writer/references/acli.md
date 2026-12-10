@@ -6,7 +6,7 @@ The flags in this file match acli 1.3.42. Run `--help` only when `acli --version
 
 - Run `acli jira auth status` first; sessions expire and every command then fails with `unauthorized`.
 - Use `jira workitem …` commands. An unknown command such as `acli jira issue view` prints help and exits `0`, so a zero exit code does not prove the command ran.
-- Pipe `--json` output as `2>/dev/null | jq -c` (one compact line per value; add a jq filter to keep only needed fields). Progress messages on stderr corrupt the JSON when merged with `2>&1`.
+- Pipe read-only `--json` output as `2>/dev/null | jq -c` (one compact line per value; add a jq filter to keep only needed fields). Leave write commands (`comment create`, `update`, `transition`) unpiped so their errors and exit code stay visible. Progress messages on stderr corrupt the JSON when merged with `2>&1`.
 - Ask `view` for explicit `--fields` with `--json`; `parent`, `issuelinks`, `attachment`, `comment`, and `worklog` appear only when named.
 
 ## Confirm the target
@@ -31,7 +31,7 @@ Use a JSON parser, such as `python3 -m json.tool comment.adf.json > /dev/null`, 
 Create a comment on one work item. ACLI create also accepts inline ADF through `--body`. A file avoids shell quoting problems. Create uses the project's default comment visibility, so verify the intended audience before sending sensitive context or a Jira Service Management comment that needs to be internal.
 
 ```sh
-acli jira workitem comment create --key GM-12345 --body-file comment.adf.json --json 2>/dev/null | jq -c
+acli jira workitem comment create --key GM-12345 --body-file comment.adf.json --json
 ```
 
 For an authorized edit, identify the exact comment by ID and author. Preserve relevant existing content and the intended visibility. Check the update command's visibility flags if a restriction must be set. Use `--body-adf` for updates. The update command's `--body-file` expects plain text. To replace your own latest comment, `comment create` also accepts `--edit-last` (edits the last comment from the same author).
