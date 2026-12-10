@@ -41,7 +41,7 @@ acli jira workitem attachment list --key GM-12345 --json 2>/dev/null
 acli jira workitem view GM-12345 --fields worklog,timetracking --json 2>/dev/null
 ```
 
-acli 1.3.41 has no `worklog` subcommand: `acli jira workitem worklog …` prints the parent help, and `worklog add --key` fails with "unknown flag". Read time through `view --fields worklog,timetracking`. To record authorized, verified time, `POST /rest/api/3/issue/{key}/worklog` with a body such as `{"timeSpent":"1h"}`, after checking existing entries so a retry does not log twice.
+acli 1.3.42 has no `worklog` subcommand: `acli jira workitem worklog …` prints the parent help, and `worklog add --key` fails with "unknown flag". Read time through `view --fields worklog,timetracking`. To record authorized, verified time, `POST /rest/api/3/issue/{key}/worklog` with a body such as `{"timeSpent":"1h"}`, after checking existing entries so a retry does not log twice.
 
 ## Official references
 

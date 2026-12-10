@@ -1,8 +1,8 @@
 # Jira Cloud comments with ACLI
 
-## Verified behavior (acli 1.3.41)
+## Verified behavior (acli 1.3.42)
 
-The flags in this file match acli 1.3.41. Run `--help` only when `acli --version` reports a different version or a command fails with an unknown flag.
+The flags in this file match acli 1.3.42. Run `--help` only when `acli --version` reports a different version or a command fails with an unknown flag.
 
 - Run `acli jira auth status` first; sessions expire and every command then fails with `unauthorized`.
 - Use `jira workitem …` commands. An unknown command such as `acli jira issue view` prints help and exits `0`, so a zero exit code does not prove the command ran.
