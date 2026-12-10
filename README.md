@@ -5,6 +5,7 @@ A personal collection of high-quality agent skills, designed for own use and use
 ## Skills Included
 
 - **[Agentic Refactoring](./agentic-refactoring/SKILL.md)**: Refactors, rewrites, simplifies, modernizes, or de-bloats existing code, functions, components, modules, or documentation sections using an agentic coding workflow with review checkpoints.
+- **[Jira Comment Writer](./jira-comment-writer/SKILL.md)**: Draft, post, and update Jira Cloud comments with Atlassian CLI and Atlassian Document Format.
 - **[Prompt Boost](./prompt-boost/SKILL.md)**: Iteratively refine and organize complex task prompts to ensure AI agents have all necessary context and clear objectives.
 - **[Simplify](./simplify/SKILL.md)**: A systematic three-pass review (Reuse, Quality, Efficiency) to clean up code changes, remove redundancy, and optimize performance.
 
@@ -26,6 +27,12 @@ To install a specific skill (e.g., `simplify`) globally:
 
 ```bash
 npx skills add aydgn/skills --skill simplify -g
+```
+
+For Jira comments, install the skill and use an authenticated [Atlassian CLI](https://developer.atlassian.com/cloud/acli/) session when posting or editing.
+
+```bash
+npx skills add aydgn/skills --skill jira-comment-writer -g
 ```
 
 ### Local Development
