@@ -1,0 +1,4 @@
+interface:
+  display_name: "Jira Comment Writer"
+  short_description: "Draft and post Jira ADF comments with ACLI"
+  default_prompt: "Use $jira-comment-writer to draft a Jira comment from these test results."
