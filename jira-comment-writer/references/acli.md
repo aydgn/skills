@@ -2,12 +2,12 @@
 
 ## Confirm the target
 
-Use the installed CLI's help output when a flag or command differs from the examples. Replace the sample issue key and comment ID with values verified on the intended Jira site.
+Use the installed CLI's help output when a flag or command differs from the examples. Replace the sample issue key (such as GM-12345 or GP-12345) and comment ID with values verified on the intended Jira site.
 
 ```sh
 acli --version
 acli jira auth status
-acli jira workitem view TEAM-123 --json
+acli jira workitem view GM-12345 --json
 acli jira workitem comment create --help
 acli jira workitem comment update --help
 ```
@@ -25,19 +25,19 @@ Use a JSON parser, such as `python3 -m json.tool comment.adf.json > /dev/null`, 
 Create a comment on one work item. ACLI create also accepts inline ADF through `--body`. A file avoids shell quoting problems. Create uses the project's default comment visibility, so verify the intended audience before sending sensitive context or a Jira Service Management comment that needs to be internal.
 
 ```sh
-acli jira workitem comment create --key TEAM-123 --body-file comment.adf.json --json
+acli jira workitem comment create --key GM-12345 --body-file comment.adf.json --json
 ```
 
 For an authorized edit, identify the exact comment by ID and author. Preserve relevant existing content and the intended visibility. Check the update command's visibility flags if a restriction must be set. Use `--body-adf` for updates. The update command's `--body-file` expects plain text.
 
 ```sh
-acli jira workitem comment update --key TEAM-123 --id 10001 --body-adf comment.adf.json
+acli jira workitem comment update --key GM-12345 --id 10001 --body-adf comment.adf.json
 ```
 
 ## Read back and recover
 
 ```sh
-acli jira workitem comment list --key TEAM-123 --order=-created --json
+acli jira workitem comment list --key GM-12345 --order=-created --json
 ```
 
 Capture the returned comment ID when available. Match the stored comment by ID or by author and intended content. Inspect its displayed formatting when the user needs render verification and the Jira UI is accessible. Report the issue key and ID or link once verified.

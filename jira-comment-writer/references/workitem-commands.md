@@ -5,7 +5,7 @@ These commands gather context for comments or perform separately authorized acti
 ## View
 
 ```sh
-acli jira workitem view TEAM-123 --fields key,summary,status,description,assignee,parent,issuelinks --json
+acli jira workitem view GM-12345 --fields key,summary,status,description,assignee,parent,issuelinks --json
 ```
 
 The issue key is positional. Use `--fields` to limit returned fields, `--json` for machine-readable output, or `--web` for browser navigation. Read the description and related issues only as needed.
@@ -13,8 +13,8 @@ The issue key is positional. Use `--fields` to limit returned fields, `--json` f
 ## Search
 
 ```sh
-acli jira workitem search --jql 'project = TEAM ORDER BY updated DESC' --fields key,summary,status --limit 20 --json
-acli jira workitem search --jql 'project = TEAM' --count
+acli jira workitem search --jql 'project in (GM, GP) ORDER BY updated DESC' --fields key,summary,status --limit 20 --json
+acli jira workitem search --jql 'project = GM' --count
 ```
 
 Use JQL or `--filter` with a verified filter ID. Choose `--limit` for bounded reads or `--paginate` when all matches are needed. Output options include JSON and CSV; inspect the returned structure before parsing.
@@ -22,7 +22,7 @@ Use JQL or `--filter` with a verified filter ID. Choose `--limit` for bounded re
 ## Transition
 
 ```sh
-acli jira workitem transition --key TEAM-123 --status "In Progress" --json
+acli jira workitem transition --key GM-12345 --status "In Progress" --json
 ```
 
 Confirm the intended workflow status and read the issue afterward. The documented command also supports JQL and filter targeting, `--yes` and `--ignore-errors`; avoid bulk targeting or bypassing confirmation unless specifically authorized.
@@ -30,7 +30,7 @@ Confirm the intended workflow status and read the issue afterward. The documente
 ## Attachment
 
 ```sh
-acli jira workitem attachment list --key TEAM-123 --json
+acli jira workitem attachment list --key GM-12345 --json
 acli jira workitem attachment delete --help
 ```
 
