@@ -1,14 +1,8 @@
-# Jira comment patterns
+# ADF comment examples
 
-Adapt the structure to the work. For a brief update, one paragraph often suffices. Keep the result visible before optional detail.
+Schema-valid examples for [writing.md](writing.md) patterns. Replace illustrative URLs with real evidence or omit them.
 
-| Purpose | Order | Example |
-| --- | --- | --- |
-| Progress or handoff | Change, current state, next step | Added the mobile menu to the staging build. Desktop smoke test passed. Next step is to check keyboard navigation on mobile. |
-| Test or review | Result, tested scope and environment, gaps, evidence | Staging smoke test passed at 375 px and 1440 px. Keyboard navigation is pending. See the linked build for the tested revision. |
-| Blocker or decision | Blocker or decision, impact, action needed | The staging response omits the status field. The filter cannot be verified until the API team confirms the field name. |
-
-## Example progress comment
+## Progress comment
 
 ```json
 {
@@ -32,9 +26,7 @@ Adapt the structure to the work. For a brief update, one paragraph often suffice
 }
 ```
 
-## Example QA comment
-
-Replace the illustrative URL with the actual build link, or omit the link when evidence is unavailable.
+## QA comment
 
 ```json
 {
@@ -78,7 +70,7 @@ Replace the illustrative URL with the actual build link, or omit the link when e
 }
 ```
 
-## Example blocker comment
+## Blocker comment
 
 ```json
 {

@@ -1,6 +1,6 @@
 # Related Jira work item commands with ACLI
 
-These commands gather context for comments or perform separately authorized actions. The shared rules in [acli.md](acli.md) (auth check, `2>/dev/null`, explicit `--fields`) apply here too. Each command that changes Jira (transition, attachment delete, worklog writes) runs only after the user explicitly authorizes that specific action; posting a comment does not authorize them. Use the Jira REST API only for the gaps listed below, where acli has no command.
+These commands gather context for comments or perform separately authorized actions. The shared rules in [rules.md](rules.md) apply here too. Each command that changes Jira (transition, attachment delete, worklog writes) runs only after the user explicitly authorizes that specific action; posting a comment does not authorize them. Use the Jira REST API only for the gaps listed below, where acli has no command.
 
 ## View
 
