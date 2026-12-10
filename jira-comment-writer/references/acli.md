@@ -1,18 +1,24 @@
 # Jira Cloud comments with ACLI
 
+## Verified behavior (acli 1.3.41)
+
+The flags in this file match acli 1.3.41. Run `--help` only when `acli --version` reports a different version or a command fails with an unknown flag.
+
+- Run `acli jira auth status` first; sessions expire and every command then fails with `unauthorized`.
+- Use `jira workitem …` commands. An unknown command such as `acli jira issue view` prints help and exits `0`, so a zero exit code does not prove the command ran.
+- Redirect stderr with `2>/dev/null` when piping `--json` output. Progress messages on stderr corrupt the JSON when merged with `2>&1`.
+- Ask `view` for explicit `--fields` with `--json`; `parent`, `issuelinks`, `attachment`, `comment`, and `worklog` appear only when named.
+
 ## Confirm the target
 
-Use the installed CLI's help output when a flag or command differs from the examples. Replace the sample issue key (such as GM-12345 or GP-12345) and comment ID with values verified on the intended Jira site.
+Replace the sample issue key (such as GM-12345 or GP-12345) and comment ID with values verified on the intended Jira site.
 
 ```sh
-acli --version
 acli jira auth status
-acli jira workitem view GM-12345 --json
-acli jira workitem comment create --help
-acli jira workitem comment update --help
+acli jira workitem view GM-12345 --fields key,summary,status,description,comment --json 2>/dev/null
 ```
 
-Read the issue and relevant recent comments before drafting. Confirm the site and account before writing, especially when different Jira sites have the same issue key.
+Read the issue and relevant recent comments through `view --fields comment`: it returns ADF bodies, `.author.displayName`, and `.created` under `.fields.comment.comments[]`. Confirm the site and account before writing, especially when different Jira sites have the same issue key.
 
 ## Build and check the body
 
@@ -28,7 +34,7 @@ Create a comment on one work item. ACLI create also accepts inline ADF through `
 acli jira workitem comment create --key GM-12345 --body-file comment.adf.json --json
 ```
 
-For an authorized edit, identify the exact comment by ID and author. Preserve relevant existing content and the intended visibility. Check the update command's visibility flags if a restriction must be set. Use `--body-adf` for updates. The update command's `--body-file` expects plain text.
+For an authorized edit, identify the exact comment by ID and author. Preserve relevant existing content and the intended visibility. Check the update command's visibility flags if a restriction must be set. Use `--body-adf` for updates. The update command's `--body-file` expects plain text. To replace your own latest comment, `comment create` also accepts `--edit-last` (edits the last comment from the same author).
 
 ```sh
 acli jira workitem comment update --key GM-12345 --id 10001 --body-adf comment.adf.json
@@ -37,10 +43,10 @@ acli jira workitem comment update --key GM-12345 --id 10001 --body-adf comment.a
 ## Read back and recover
 
 ```sh
-acli jira workitem comment list --key GM-12345 --order=-created --json
+acli jira workitem comment list --key GM-12345 --paginate --order=-created --json 2>/dev/null | jq -s '[.[].comments[]] | first'
 ```
 
-Capture the returned comment ID when available. Match the stored comment by ID or by author and intended content. Inspect its displayed formatting when the user needs render verification and the Jira UI is accessible. Report the issue key and ID or link once verified.
+Use `comment list` only to verify a post. Its JSON returns `author` and `body` as plain strings, without links or timestamps, so `.author.displayName` fails there. Capture the returned comment ID when available. Match the stored comment by ID or by author and intended content. Inspect its displayed formatting when the user needs render verification and the Jira UI is accessible. Report the issue key and ID or link once verified.
 
 - For recurring posts, serialize writes to the same issue when the runner supports it. If it tracks runs, store the confirmed comment ID with the Jira site, issue, and run or event ID. Posting a new daily update and retrying the same update are separate operations.
 - After a timeout or other uncertain result, read recent comments first. Use `--paginate` if the relevant result may be beyond the first page. If you find the comment, return its ID. If the available evidence leaves the first write uncertain, report the outcome as unconfirmed.
