@@ -49,12 +49,12 @@ Capture the returned comment ID when available. Match the stored comment by ID o
 
 ## Official references
 
-- [Auth status](https://developer.atlassian.com/cloud/acli/reference/commands/jira-auth-status/)
-- [View work item](https://developer.atlassian.com/cloud/acli/reference/commands/jira-workitem-view/)
-- [Create comment](https://developer.atlassian.com/cloud/acli/reference/commands/jira-workitem-comment-create/)
-- [List comments](https://developer.atlassian.com/cloud/acli/reference/commands/jira-workitem-comment-list/)
-- [Update comment](https://developer.atlassian.com/cloud/acli/reference/commands/jira-workitem-comment-update/)
-- [Jira Cloud REST API comment operations](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issue-comments/)
+- [Auth status](https://developer.atlassian.com/cloud/acli/reference/commands/jira-auth-status.md)
+- [View work item](https://developer.atlassian.com/cloud/acli/reference/commands/jira-workitem-view.md)
+- [Create comment](https://developer.atlassian.com/cloud/acli/reference/commands/jira-workitem-comment-create.md)
+- [List comments](https://developer.atlassian.com/cloud/acli/reference/commands/jira-workitem-comment-list.md)
+- [Update comment](https://developer.atlassian.com/cloud/acli/reference/commands/jira-workitem-comment-update.md)
+- [Jira Cloud REST API comment operations](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issue-comments.md)
 
 ## Related work item commands
 
@@ -108,12 +108,12 @@ Worklog commands are not listed in the consulted official ACLI workitem index. C
 
 ### Additional official references
 
-- [Work item command index](https://developer.atlassian.com/cloud/acli/reference/commands/jira-workitem/)
-- [Search](https://developer.atlassian.com/cloud/acli/reference/commands/jira-workitem-search/)
-- [Transition](https://developer.atlassian.com/cloud/acli/reference/commands/jira-workitem-transition/)
-- [Attachment commands](https://developer.atlassian.com/cloud/acli/reference/commands/jira-workitem-attachment/)
-- [Attachment list](https://developer.atlassian.com/cloud/acli/reference/commands/jira-workitem-attachment-list/)
-- [Comment commands](https://developer.atlassian.com/cloud/acli/reference/commands/jira-workitem-comment/)
-- [Jira worklog REST reference](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issue-worklogs/) (reference only, not an authorized fallback)
+- [Work item command index](https://developer.atlassian.com/cloud/acli/reference/commands/jira-workitem.md)
+- [Search](https://developer.atlassian.com/cloud/acli/reference/commands/jira-workitem-search.md)
+- [Transition](https://developer.atlassian.com/cloud/acli/reference/commands/jira-workitem-transition.md)
+- [Attachment commands](https://developer.atlassian.com/cloud/acli/reference/commands/jira-workitem-attachment.md)
+- [Attachment list](https://developer.atlassian.com/cloud/acli/reference/commands/jira-workitem-attachment-list.md)
+- [Comment commands](https://developer.atlassian.com/cloud/acli/reference/commands/jira-workitem-comment.md)
+- [Jira worklog REST reference](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issue-worklogs.md) (reference only, not an authorized fallback)
 
 Prefer genuine Markdown documentation URLs when verified; retain the HTML reference otherwise.
