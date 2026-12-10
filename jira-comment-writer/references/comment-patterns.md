@@ -8,8 +8,6 @@ Adapt the structure to the work. For a brief update, one paragraph often suffice
 | Test or review | Result, tested scope and environment, gaps, evidence | Staging smoke test passed at 375 px and 1440 px. Keyboard navigation is pending. See the linked build for the tested revision. |
 | Blocker or decision | Blocker or decision, impact, action needed | The staging response omits the status field. The filter cannot be verified until the API team confirms the field name. |
 
-Use a linked text span for evidence. Use a short list for several checks and a code block for a relevant, redacted error excerpt. Consider a table only when readers need to scan the same attributes across several rows and the target comment renderer supports it.
-
 ## Example progress comment
 
 ```json

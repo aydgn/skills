@@ -7,7 +7,7 @@ Use the [ADF JSON Schema](https://go.atlassian.com/adf-json-schema) to validate 
 - **Default** is a practical starting choice for routine comments.
 - **Verify** means to check acceptance and rendering on the intended Jira site or use a simpler equivalent.
 - **Specialized** means the element depends on a feature, app, or media resource. Use it only with confirmed support and real IDs.
-
+- **Omit** means ADF Builder lists or assumes no Jira support. Leave the element out of Jira comments.
 
 ## Root
 
@@ -20,7 +20,7 @@ Use the [ADF JSON Schema](https://go.atlassian.com/adf-json-schema) to validate 
 | Element | Purpose and structure | Comment use |
 | --- | --- | --- |
 | [`blockquote`](https://developer.atlassian.com/cloud/jira/platform/apis/document/nodes/blockquote.md) | Quotation containing supported blocks such as paragraphs or lists. | Verify |
-| [`bodiedSyncBlock`](https://developer.atlassian.com/platform/framework/adf-builder/reference/nodes/bodiedSyncBlock.md) | Source of synchronized content. Holds block content and uses `resourceId` and `localId`. | ADF Builder lists no Jira support. Omit from Jira comments. |
+| [`bodiedSyncBlock`](https://developer.atlassian.com/platform/framework/adf-builder/reference/nodes/bodiedSyncBlock.md) | Source of synchronized content. Holds block content and uses `resourceId` and `localId`. | Omit |
 | [`bulletList`](https://developer.atlassian.com/cloud/jira/platform/apis/document/nodes/bulletList.md) | Unordered list with one or more `listItem` children. | Default |
 | [`codeBlock`](https://developer.atlassian.com/cloud/jira/platform/apis/document/nodes/codeBlock.md) | Code block with unmarked text. Optional `language` controls syntax highlighting. | Default |
 | [`expand`](https://developer.atlassian.com/cloud/jira/platform/apis/document/nodes/expand.md) | Collapsible section with a title and supported block children. | Verify. Keep the outcome visible outside the section. |
@@ -31,16 +31,16 @@ Use the [ADF JSON Schema](https://go.atlassian.com/adf-json-schema) to validate 
 | [`panel`](https://developer.atlassian.com/cloud/jira/platform/apis/document/nodes/panel.md) | Callout containing supported blocks. `panelType` controls the style. | Verify |
 | [`paragraph`](https://developer.atlassian.com/cloud/jira/platform/apis/document/nodes/paragraph.md) | Text block containing inline nodes. | Default |
 | [`rule`](https://developer.atlassian.com/cloud/jira/platform/apis/document/nodes/rule.md) | Horizontal divider with no children. | Verify |
-| [`syncBlock`](https://developer.atlassian.com/platform/framework/adf-builder/reference/nodes/syncBlock.md) | Reference to synchronized content by `resourceId` and `localId`. It carries no body. | ADF Builder lists no Jira support. Omit from Jira comments. |
+| [`syncBlock`](https://developer.atlassian.com/platform/framework/adf-builder/reference/nodes/syncBlock.md) | Reference to synchronized content by `resourceId` and `localId`. It carries no body. | Omit |
 | [`table`](https://developer.atlassian.com/cloud/jira/platform/apis/document/nodes/table.md) | Table with `tableRow` children and optional layout attributes. | Verify. Use a list for broader readability. |
-| [`multiBodiedExtension`](https://developer.atlassian.com/platform/framework/adf-builder/reference/nodes/multiBodiedExtension.md) | Extension container with multiple `extensionFrame` children. | ADF Builder assumes no Jira support. Omit from Jira comments. |
+| [`multiBodiedExtension`](https://developer.atlassian.com/platform/framework/adf-builder/reference/nodes/multiBodiedExtension.md) | Extension container with multiple `extensionFrame` children. | Omit |
 
 ## Child blocks
 
 | Element | Purpose and structure | Comment use |
 | --- | --- | --- |
-| [`blockTaskItem`](https://developer.atlassian.com/platform/framework/adf-builder/reference/nodes/blockTaskItem.md) | Child of a task list with paragraph or extension content and `localId` and `state` attributes. | ADF Builder lists no Jira support. Omit from Jira comments. |
-| [`extensionFrame`](https://developer.atlassian.com/platform/framework/adf-builder/reference/nodes/extensionFrame.md) | Content holder inside `multiBodiedExtension`. | ADF Builder assumes no Jira support. Omit from Jira comments. |
+| [`blockTaskItem`](https://developer.atlassian.com/platform/framework/adf-builder/reference/nodes/blockTaskItem.md) | Child of a task list with paragraph or extension content and `localId` and `state` attributes. | Omit |
+| [`extensionFrame`](https://developer.atlassian.com/platform/framework/adf-builder/reference/nodes/extensionFrame.md) | Content holder inside `multiBodiedExtension`. | Omit |
 | [`listItem`](https://developer.atlassian.com/cloud/jira/platform/apis/document/nodes/listItem.md) | List entry. Use a paragraph for its text and consult the reference for nested blocks. | Default inside a list |
 | [`media`](https://developer.atlassian.com/cloud/jira/platform/apis/document/nodes/media.md) | Media reference with attributes such as `id`, `type` and `collection`. | Specialized. Requires an existing media reference. |
 | [`nestedExpand`](https://developer.atlassian.com/cloud/jira/platform/apis/document/nodes/nestedExpand.md) | Collapsible child containing supported blocks. Use it inside a supported parent such as a table cell. | Verify |
@@ -59,7 +59,7 @@ Use the [ADF JSON Schema](https://go.atlassian.com/adf-json-schema) to validate 
 | [`mention`](https://developer.atlassian.com/cloud/jira/platform/apis/document/nodes/mention.md) | Account mention with `id` and optional display `text`. | Verify the account and mention only when needed. |
 | [`status`](https://developer.atlassian.com/cloud/jira/platform/apis/document/nodes/status.md) | Inline status label with `text` and `color`. | Verify. Include a readable label. |
 | [`text`](https://developer.atlassian.com/cloud/jira/platform/apis/document/nodes/text.md) | Nonempty string in the `text` field. Can carry marks where the parent permits them. | Default |
-| [`mediaInline`](https://developer.atlassian.com/platform/framework/adf-builder/reference/nodes/mediaInline.md) | Inline media reference with `id` and `collection`. | ADF Builder lists no Jira support. Omit from Jira comments. |
+| [`mediaInline`](https://developer.atlassian.com/platform/framework/adf-builder/reference/nodes/mediaInline.md) | Inline media reference with `id` and `collection`. | Omit |
 
 ## Marks
 

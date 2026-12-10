@@ -47,6 +47,10 @@ Capture the returned comment ID when available. Match the stored comment by ID o
 - After an explicit payload rejection, check the schema and target support. Simplify the affected elements where possible, such as a bold paragraph for a heading or a list for a table, then retry once the first attempt is confirmed to have created no comment. A [community report](https://community.developer.atlassian.com/t/atlassian-cli-using-a-heading-in-atlassian-document-format-to-create-a-comment-returns-an-error/96638) describes `INVALID_INPUT` with headings on create. Treat it as a reported behavior and verify your CLI and Jira environment.
 - For permission or authentication errors, verify the active account and access to the issue. Preserve the draft if you cannot complete the write.
 
+## Other comment commands
+
+Inspect `acli jira workitem comment --help` for create, list, update, delete and visibility. Use the create, list and update workflow above. Inspect `delete --help` and `visibility --help` for version-specific flags; never delete comments or change visibility without explicit authorization.
+
 ## Official references
 
 - [Auth status](https://developer.atlassian.com/cloud/acli/reference/commands/jira-auth-status.md)
@@ -55,65 +59,4 @@ Capture the returned comment ID when available. Match the stored comment by ID o
 - [List comments](https://developer.atlassian.com/cloud/acli/reference/commands/jira-workitem-comment-list.md)
 - [Update comment](https://developer.atlassian.com/cloud/acli/reference/commands/jira-workitem-comment-update.md)
 - [Jira Cloud REST API comment operations](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issue-comments.md)
-
-## Related work item commands
-
-These commands gather context for comments or perform separately authorized actions. Posting a comment does not authorize changing status, deleting content, uploading files, or recording time. Use ACLI only; request approval before switching to another interface. Check the installed version and each command's `--help` before use.
-
-### View
-
-```sh
-acli jira workitem view TEAM-123 --fields key,summary,status,description,assignee,parent,issuelinks --json
-```
-
-The issue key is positional. Use `--fields` to limit returned fields, `--json` for machine-readable output, or `--web` for browser navigation. Read the description and related issues only as needed.
-
-### Search
-
-```sh
-acli jira workitem search --jql 'project = TEAM ORDER BY updated DESC' --fields key,summary,status --limit 20 --json
-acli jira workitem search --jql 'project = TEAM' --count
-```
-
-Use JQL or `--filter` with a verified filter ID. Choose `--limit` for bounded reads or `--paginate` when all matches are needed. Output options include JSON and CSV; inspect the returned structure before parsing.
-
-### Comment command family
-
-Inspect `acli jira workitem comment --help` for create, list, update, delete and visibility. Use the create, list and update workflow above. Inspect `delete --help` and `visibility --help` for version-specific flags; never delete comments or change visibility without explicit authorization.
-
-### Transition
-
-```sh
-acli jira workitem transition --key TEAM-123 --status "In Progress" --json
-```
-
-Run only when explicitly authorized. Confirm the intended workflow status and read the issue afterward. The documented command also supports JQL and filter targeting, `--yes` and `--ignore-errors`; avoid bulk targeting or bypassing confirmation unless specifically authorized.
-
-### Attachment
-
-```sh
-acli jira workitem attachment list --key TEAM-123 --json
-acli jira workitem attachment delete --help
-```
-
-The official ACLI attachment index documents list and delete. Inspect the installed help for other operations; do not assume upload or download exists. An attachment ID is not automatically an ADF media ID. Never delete an attachment without explicit authorization and a verified ID.
-
-### Worklog
-
-```sh
-acli jira workitem worklog --help
-```
-
-Worklog commands are not listed in the consulted official ACLI workitem index. Check the installed CLI for availability and exact subcommands before using them. If unavailable, report the limitation rather than inventing flags or silently switching to REST. Record only explicitly authorized, verified time; check existing entries before retrying a write.
-
-### Additional official references
-
-- [Work item command index](https://developer.atlassian.com/cloud/acli/reference/commands/jira-workitem.md)
-- [Search](https://developer.atlassian.com/cloud/acli/reference/commands/jira-workitem-search.md)
-- [Transition](https://developer.atlassian.com/cloud/acli/reference/commands/jira-workitem-transition.md)
-- [Attachment commands](https://developer.atlassian.com/cloud/acli/reference/commands/jira-workitem-attachment.md)
-- [Attachment list](https://developer.atlassian.com/cloud/acli/reference/commands/jira-workitem-attachment-list.md)
 - [Comment commands](https://developer.atlassian.com/cloud/acli/reference/commands/jira-workitem-comment.md)
-- [Jira worklog REST reference](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issue-worklogs.md) (reference only, not an authorized fallback)
-
-Prefer genuine Markdown documentation URLs when verified; retain the HTML reference otherwise.
